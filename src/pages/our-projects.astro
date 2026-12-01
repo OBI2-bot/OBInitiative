@@ -37,12 +37,6 @@ const photos: Record<string, Photo[]> = {
     { src: eduB, alt: 'Children and youth gathered at a youth hub session' },
   ],
 };
-const stats = [
-  { value: '255', label: 'young people reached through mental health awareness and assessment' },
-  { value: '51', label: 'girls supported through Flow with Dignity' },
-  { value: '120', label: 'children with school materials' },
-  { value: '3 years', label: 'of work in Bwaise, 2023 to 2025' },
-];
 const byId = Object.fromEntries(focusAreas.map((f) => [f.id, f]));
 ---
 
@@ -169,19 +163,30 @@ const byId = Object.fromEntries(focusAreas.map((f) => [f.id, f]));
     </div>
   </section>  
   <!-- Impact stats -->
-  <section class="section impact">
+  <!-- Impact -->
+  <section class="section">
     <div class="container">
-      <p class="impact-eyebrow">Our impact so far</p>
-      <h2 id="impact-title">Small team. Real results.</h2>
-      <dl class="stats">
-        {stats.map((s) => (
-          <div class="stat">
-            <dt>{s.value}</dt>
-            <dd>{s.label}</dd>
-          </div>
-        ))}
-      </dl>
-      <p class="impact-note">
+      <span class="tag">Our impact so far</span>
+      <h2>Small team. Real results.</h2>
+      <div class="gallery">
+        <div class="card">
+          <h3>255</h3>
+          <p>young people reached through mental health awareness and assessment</p>
+        </div>
+        <div class="card">
+          <h3>51</h3>
+          <p>girls supported through Flow with Dignity</p>
+        </div>
+        <div class="card">
+          <h3>120</h3>
+          <p>children with school materials</p>
+        </div>
+        <div class="card">
+          <h3>3 years</h3>
+          <p>of work in Bwaise, 2023 to 2025</p>
+        </div>
+      </div>
+      <p>
         Figures cover 2023 to 2025 and count participations, so one person may appear in more than one programme.
         <a href="/impact">See the full numbers</a>
       </p>
@@ -271,47 +276,5 @@ const byId = Object.fromEntries(focusAreas.map((f) => [f.id, f]));
     color: var(--ink-soft);
     font-size: 0.975rem;
   }  
-  .impact h2 {
-    margin: 0.5rem 0 clamp(1.75rem, 4vw, 2.5rem);
-  }
-  .impact-eyebrow {
-    margin: 0;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--amber-600);
-  }
-  .stats {
-    margin: 0;
-    display: grid;
-    gap: 1.75rem clamp(1rem, 2.5vw, 1.5rem);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-  }
-  .stat {
-    border-top: 3px solid var(--purple-900, var(--ink));
-    padding-top: 0.75rem;
-  }
-  .stat dt {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(2.25rem, 5vw, 3rem);
-    line-height: 1.1;
-    color: var(--purple-900, var(--ink));
-  }
-  .stat dd {
-    margin: 0.4rem 0 0;
-    color: var(--ink);
-    font-size: 0.975rem;
-    line-height: 1.45;
-  }
-  .impact-note {
-    margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
-    font-size: 0.875rem;
-    color: var(--ink-soft);
-  }
-  .impact-note a {
-    font-weight: 700;
-    color: var(--ink);
-  }
+
 </style>
