@@ -161,7 +161,28 @@ const byId = Object.fromEntries(focusAreas.map((f) => [f.id, f]));
         </li>
       </ol>
     </div>
+  </section>  
+  <!-- Impact stats -->
+  <section class="section impact" aria-labelledby="impact-title">
+    <div class="container">
+      <p class="impact-eyebrow">Our impact so far</p>
+      <h2 id="impact-title">Small team. Real results.</h2>
+      <dl class="stats">
+        {stats.map((s) => (
+          <div class="stat">
+            <dt>{s.value}</dt>
+            <dd>{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="impact-note">
+        Figures cover 2023 to 2025 and count participations, so one person may appear in more than one programme.
+        <a href="/impact">See the full numbers</a>
+      </p>
+    </div>
   </section>
+
+  <CtaBand title="Sponsor a project" text="Help communities thrive with strength and dignity. Your gift goes straight to the programmes above." />
 
   <CtaBand title="Sponsor a project" text="Help communities thrive with strength and dignity. Your gift goes straight to the programmes above." />
 </Base>
@@ -243,5 +264,48 @@ const byId = Object.fromEntries(focusAreas.map((f) => [f.id, f]));
     margin: 0;
     color: var(--ink-soft);
     font-size: 0.975rem;
+  }  
+  .impact h2 {
+    margin: 0.5rem 0 clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .impact-eyebrow {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--amber-600);
+  }
+  .stats {
+    margin: 0;
+    display: grid;
+    gap: 1.75rem clamp(1rem, 2.5vw, 1.5rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  }
+  .stat {
+    border-top: 3px solid var(--purple-900, var(--ink));
+    padding-top: 0.75rem;
+  }
+  .stat dt {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.25rem, 5vw, 3rem);
+    line-height: 1.1;
+    color: var(--purple-900, var(--ink));
+  }
+  .stat dd {
+    margin: 0.4rem 0 0;
+    color: var(--ink);
+    font-size: 0.975rem;
+    line-height: 1.45;
+  }
+  .impact-note {
+    margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+  .impact-note a {
+    font-weight: 700;
+    color: var(--ink);
   }
 </style>
