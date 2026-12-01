@@ -1,22 +1,43 @@
 ---
 import { Image } from 'astro:assets';
 import { partners } from '../data/partners';
+
+// Render the list twice so the loop is seamless
+const loops = [false, true];
 ---
 
 <section class="partners section" aria-labelledby="partners-title">
   <div class="container">
     <h2 id="partners-title" class="label">Proud to work with</h2>
-    <ul>
-      {
-        partners.map((p) => (
-          <li>
-            <a href={p.url} target="_blank" rel="noopener" title={p.name}>
-              <Image src={p.logo} alt={p.name} height={p.height * 2} style={`height:${p.height}px;width:auto`} />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+
+    <div class="marquee">
+      <div class="track">
+        {
+          loops.map((isClone) => (
+            <ul aria-hidden={isClone ? 'true' : undefined}>
+              {partners.map((p) => (
+                <li>
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener"
+                    title={p.name}
+                    tabindex={isClone ? -1 : undefined}
+                  >
+                    <Image
+                      src={p.logo}
+                      alt={isClone ? '' : p.name}
+                      height={p.height * 2}
+                      style={`height:${p.height}px;width:auto`}
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ))
+        }
+      </div>
+    </div>
   </div>
 </section>
 
@@ -24,6 +45,8 @@ import { partners } from '../data/partners';
   .partners {
     padding-block: clamp(2.5rem, 5vw, 3.5rem);
     border-top: 1px solid var(--line);
+    --gap: clamp(2rem, 5vw, 4rem);
+    --speed: 30s; /* lower = faster */
   }
   .label {
     font-style: italic;
@@ -34,16 +57,37 @@ import { partners } from '../data/partners';
     color: var(--ink-muted);
     margin-bottom: 1.75rem;
   }
+
+  .marquee {
+    overflow: hidden;
+    /* soft fade on both edges */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: scroll var(--speed) linear infinite;
+  }
+  .marquee:hover .track,
+  .marquee:focus-within .track {
+    animation-play-state: paused;
+  }
+
   ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
     align-items: center;
-    gap: 1.5rem clamp(2rem, 5vw, 4rem);
+    flex-shrink: 0;
   }
+  li {
+    flex-shrink: 0;
+    /* spacing via padding (not gap) so both copies are identical widths */
+    padding-inline-end: var(--gap);
+  }
+
   a {
     display: block;
     filter: grayscale(1);
@@ -56,5 +100,32 @@ import { partners } from '../data/partners';
   a:focus-visible {
     filter: none;
     opacity: 1;
+  }
+
+  @keyframes scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* No motion: fall back to the original centered, wrapping layout */
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      -webkit-mask-image: none;
+              mask-image: none;
+    }
+    .track {
+      animation: none;
+      width: auto;
+      justify-content: center;
+    }
+    .track > ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 1.5rem;
+    }
+    .track > ul[aria-hidden='true'] {
+      display: none;
+    }
   }
 </style>
